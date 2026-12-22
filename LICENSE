@@ -1,9 +1,10 @@
 Copyright (c) 2026 Mariostn5125 (github.com/Mariostn5125). All rights reserved.
 
-This repository is published so that the work can be read. No licence is granted.
+This repository is published so that the work can be read and evaluated.
 You may view the code on GitHub and fork it there, as GitHub's terms of service allow.
-You may not copy, modify, distribute or use the code, or any part of it, in other
-work, commercial or not, without written permission from the copyright holder.
+You may also clone it and run it on your own machine to evaluate the work.
+You may not otherwise copy, modify, distribute or use the code, or any part of it,
+in other work, commercial or not, without written permission from the copyright holder.
 
 The font files in kysy/fonts are IBM Plex, Copyright 2019 IBM Corp., and come under
 the SIL Open Font License 1.1 (kysy/fonts/OFL.txt). The notice above does not apply to them.

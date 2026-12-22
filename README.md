@@ -98,4 +98,4 @@ The setup was last run on Windows with Docker inside WSL. The steps above have n
 
 ## Licence
 
-All rights reserved. The code is here to be read, not reused. See `LICENSE`. The bundled IBM Plex fonts come under the SIL Open Font License.
+All rights reserved. The code is here to be read, not reused. You may clone it and run it to evaluate the work. See `LICENSE`. The bundled IBM Plex fonts come under the SIL Open Font License.
