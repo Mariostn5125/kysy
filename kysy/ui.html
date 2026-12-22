@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kysy</title>
+<style>
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+:root{--ink:#17191c;--mut:#5c6166;--line:#d9d9d4;--soft:#e3e3de;--bg:#f5f5f3;--link:#1b4fbf;--teal:#1b4fbf;--ok:#1a7443;--warn:#8a5300;--bad:#b3261e;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--link)}a:hover{color:#123a91}
+button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.num{font-family:var(--mono);font-size:12px}
+
+/* top bar */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:0 24px;min-height:56px;border-bottom:1px solid var(--ink)}
+.brand{font-family:var(--mono);font-weight:500;font-size:17px;letter-spacing:-.02em}
+.brand span{font-size:11px;font-weight:400;letter-spacing:0;color:var(--mut);margin-left:10px}
+nav{display:flex;gap:22px;align-self:stretch}
+nav a{display:flex;align-items:center;min-height:56px;color:var(--mut);text-decoration:none}
+nav a.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--ink)}
+.dot{width:8px;height:8px;display:inline-block;margin-right:8px;background:var(--warn)}.dot.up{background:var(--ok)}.dot.down{background:var(--bad)}
+.stat{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.lang{display:flex;align-items:center;font-family:var(--mono);font-size:12px}
+.lang button{background:none;border:0;padding:12px 5px;color:var(--mut)}
+.lang button.on{color:var(--ink);font-weight:500;text-decoration:underline}
+.lang button+button::before{content:"/";display:inline-block;margin-right:10px;color:var(--mut);font-weight:400}
+header select{background:#fff;color:var(--ink);border:0;border-bottom:1px solid var(--mut);border-radius:0;padding:8px 2px;max-width:300px}
+header a.so{font-size:13px}
+@media(max-width:1340px){header label.stat{display:none}header select{max-width:230px}}
+
+/* layout */
+.wrap{display:flex;flex-wrap:wrap;align-items:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.meta{font-size:13px;color:var(--mut)}
+#v-search{align-items:stretch;min-height:calc(100vh - 57px)}
+aside.side{flex:1 1 220px;max-width:250px;background:var(--bg);border-right:1px solid var(--line);padding:20px 16px}
+.side h4{font:400 11px var(--mono);color:var(--mut);margin:22px 0 8px}
+.side a.q{display:flex;justify-content:space-between;gap:10px;color:var(--ink);text-decoration:none;font-size:13px;padding:7px 8px;cursor:pointer}
+.side a.q:hover{background:#e6e6e1}.side a.q b{color:var(--mut);font-weight:400}
+main{flex:999 1 560px;min-width:0;padding:24px 28px 32px}
+
+/* controls */
+.primary{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:2px;padding:0 22px;font-weight:600;min-height:46px}
+.primary:hover{background:#000}.primary:disabled{opacity:.45}
+.ghost{background:#fff;border:1px solid #b9b9b3;border-radius:2px;padding:0 14px;font-size:13px;color:var(--ink);min-height:40px}
+.ghost:hover{border-color:var(--ink)}.ghost.on{border-color:var(--ok);color:var(--ok);font-weight:600}
+.ghost.strong{border-color:var(--ink);font-weight:600;font-size:14px;min-height:44px}
+.lk{background:none;border:0;padding:10px 0;font-size:13px;color:var(--link);text-decoration:underline}.lk:hover{color:#123a91}.lk.on{color:var(--ok);text-decoration:none}
+form.row{gap:8px 14px}
+.qbox{position:relative;flex:1 1 320px;min-width:0;display:flex}
+#q{flex:1 1 auto;width:100%;min-width:0;font-size:16px;padding:0 14px;min-height:46px;border:1px solid var(--ink);border-radius:2px;color:var(--ink)}
+.sg{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;border:1px solid var(--ink);border-top:0}
+.sg div{padding:9px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}.sg div.on,.sg div:hover{background:#eef2fb}.sg small{font-family:var(--mono);color:var(--mut)}
+.chip{background:#fff;border:1px solid #b9b9b3;border-radius:2px;padding:8px 12px;min-height:38px;font-size:13px;color:var(--ink);text-align:left}.chip:hover{border-color:var(--ink)}
+.steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--mut)}
+.steps span.now{color:var(--ink);font-weight:500}.steps span.now::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--ink)}
+.wait{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* answer */
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.badge::before{content:"";width:10px;height:10px;flex:none;background:currentColor}
+.b-ok{color:var(--ok)}.b-warn{color:var(--warn)}.b-bad{color:var(--bad)}.b-mut{color:var(--mut)}
+.acts{border-bottom:1px solid var(--line);padding-bottom:8px}
+.near{background:#fff6d6;padding:10px 14px;margin-top:12px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.fbar input,.fbar select{font-size:13px;min-height:36px;padding:0 10px;border:1px solid #b9b9b3;border-radius:2px;background:#fff;color:var(--ink)}.fbar input{flex:1 1 200px;max-width:320px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{text-align:left;font-weight:600;font-size:12px;color:var(--mut);padding:9px 12px;border-bottom:1px solid var(--ink);background:#fff;position:sticky;top:0;cursor:pointer;white-space:nowrap}
+th.add{font-style:italic;font-weight:400}
+td{padding:9px 12px;border-bottom:1px solid var(--soft);vertical-align:top}
+tr:last-child td{border-bottom:0}tr.sel td{background:#eef2fb}tr.done td{opacity:.55}
+.tw{max-height:460px;overflow:auto;border:1px solid var(--line);margin-top:12px}
+a[data-doc]{font-family:var(--mono);white-space:nowrap}
+pre{background:var(--bg);padding:10px 12px;margin:6px 0 0;overflow:auto;font:12px/1.45 var(--mono);white-space:pre-wrap}
+details>summary{cursor:pointer}
+.ex h5{margin:20px 0 8px;font:400 11px var(--mono);color:var(--mut);text-transform:uppercase}.ex .row{gap:8px}
+
+/* document panel */
+#doc{flex:1 1 280px;max-width:340px;border-top:3px solid var(--ink);padding-top:12px}
+#doc dl{margin:14px 0 0;display:grid;grid-template-columns:104px 1fr;gap:6px 12px;font-size:13px}#doc dt{color:var(--mut)}#doc dd{margin:0}
+.snip{background:var(--bg);padding:12px 14px;margin-top:14px;font-size:13px;line-height:1.5}mark{background:#ffe27a;color:var(--ink)}
+.doctext{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.5}
+
+/* sign-in */
+#v-login{max-width:1000px;margin:0 auto;padding:48px 24px}
+.ucards{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ucard{flex:1 1 290px;max-width:320px;text-align:left;background:#fff;border:1px solid #b9b9b3;border-radius:2px;padding:16px 18px;color:var(--ink)}
+.ucard:hover,.ucard:focus{border-color:var(--ink);background:var(--bg);outline:0}.ucard b{font-size:16px;display:block}
+.av{width:40px;height:40px;flex:none;border:1px solid var(--ink);font:500 13px var(--mono);display:flex;align-items:center;justify-content:center}
+
+/* quality */
+.tiles{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:16px}
+.tile{flex:1 1 150px;border-top:1px solid var(--ink);padding:12px 0 18px}
+.tile b{font:500 28px/1.15 var(--mono);letter-spacing:-.02em;display:block}
+#v-quality .card{border-top:3px solid var(--ink);padding-top:14px}
+.dl{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:14px;margin:14px 0}.dl dt{color:var(--mut)}.dl dd{margin:0}
+@media(max-width:700px){header{padding:6px 16px}nav a{min-height:44px}aside.side{max-width:none;border-right:0;border-bottom:1px solid var(--line)}#v-search{min-height:0}main{padding:20px 16px 28px}}
+.hide{display:none!important}
+</style></head><body>
+<header><div class="brand">kysy<span>prototype</span></div>
+<nav class="auth"><a href="#search" id="n-search" data-t="search"></a><a href="#quality" id="n-quality" data-t="quality"></a></nav><div style="flex:1"></div>
+<div class="stat"><span class="dot" id="dot"></span><span id="stat"></span></div>
+<div class="lang"><button id="l-en">EN</button><button id="l-fi">FI</button></div>
+<label class="stat auth" for="u" data-t="signed"></label><select id="u" class="auth"></select><a href="#" class="so auth" id="signout" data-t="signout"></a></header>
+<div id="v-login" class="hide"><h1 style="font-size:26px;margin:0 0 6px" data-t="li_h"></h1><p class="meta" style="font-size:15px;margin:0;max-width:640px" data-t="li_p"></p><div class="ucards" id="ucards"></div><p class="meta" style="margin-top:24px" data-t="li_note"></p></div>
+<div id="v-search" class="wrap">
+<aside class="side"><button class="ghost strong" style="width:100%" id="new" data-t="new"></button>
+<h4 data-t="recent"></h4><div id="recent"></div><h4 data-t="saved"></h4><div id="saved"></div>
+<div class="meta" style="margin:26px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px" id="scope"></div></aside>
+<main><form class="row" onsubmit="ask();return false"><div class="qbox"><input id="q" type="text" autocomplete="off" aria-label="Question"><div class="sg hide" id="sg"></div></div><button class="primary" id="go" data-t="search"></button>
+<label class="meta"><input type="checkbox" id="cloud"> <span data-t="cloud"></span></label></form>
+<div class="steps hide" id="prog"></div><div class="wait hide" id="wait"></div>
+<div class="wrap" style="gap:24px;margin-top:20px"><section id="out" style="flex:999 1 520px;min-width:0"></section><aside id="doc" class="card hide"></aside></div></main></div>
+<div id="v-quality" class="hide" style="max-width:1180px;margin:0 auto;padding:24px">
+<div class="row"><h1 style="font-size:22px;margin:0" data-t="quality"></h1><span class="meta" data-t="q_sub"></span></div>
+<p class="meta" style="max-width:720px;font-size:14px" data-t="q_intro"></p><div class="tiles" id="tiles"></div>
+<div class="wrap" style="gap:20px;margin-top:20px"><section class="card" style="flex:999 1 560px;min-width:0"><h2 style="font-size:16px;margin:0 0 10px" data-t="review"></h2><div id="review"></div></section>
+<section class="card" style="flex:1 1 300px;max-width:380px"><h2 style="font-size:16px;margin:0 0 12px" data-t="server"></h2><div id="srv"></div><a class="ghost" style="display:inline-flex;align-items:center;margin-top:16px;text-decoration:none" href="/api/log.csv" data-t="exportlog"></a></section></div></div>
+<script>
+const T={en:{filt:"Filter these rows",allv:"all",fof:(a,b)=>`${a} of ${b} rows`,busy:n=>n==1?"1 other question is being answered right now.":`${n} other questions are being answered right now.`,long:"Still working. A question with a second check can take up to 30 seconds when the server is busy.",
+ det:"Details",back:"← Back to the list",mark:"Mark as handled",unmark:"Handled. Undo",d_who:"Asked by",d_when:"When",d_label:"Label shown",d_time:"Answer time",d_rows:"Rows",d_fb:"User feedback",d_fbn:"none",d_fby:"Yes, this was what I meant",d_fbno:"No, something is off",d_sum:"What the service said it searched for",d_steps:"Steps",d_near:"Closest values offered",rerun:"Ask it again",d_old:"This question was logged before the detail view existed, so only the final query was kept.",openn:n=>`${n} open`,
+ li_h:"Sign in",li_p:"Choose who you are. What you can find depends on your access rights.",li_note:"Prototype: there is no password here. A real installation would use the sign-in of the document system.",signout:"Switch user",li_can:n=>`can read ${n} documents`,clr:"Clearance",
+ ex_h:"Try one of these, or ask in your own words",ex:[["Counting",["how many drawings do we have in dwg format","which customers have more than 5 projects"]],["Inside the files",["contracts that mention penalty for delay"]],["Product structure and deliveries",["where is N-018180 used","what was delivered to Tornio Metalli Oyj on paper"]],["Access rights",["How many documents with the security class Secret or Top secret can I see?"]],["In Finnish",["Mitkä asiakkaat ovat Kemissä?"]]],
+ near_a:"No exact match for",near_b:"Closest in the database:",emptytip:"Nothing matched. Check the spelling of names and the year. You only see documents you have the right to read.",preview:"First lines of the document",copy:"Copy answer",copied2:"Copied",
+ kind:{customer:"Customer",city:"City",country:"Country",industry:"Industry",plant:"Plant",person:"Person",department:"Department",doctype:"Document type",discipline:"Discipline",phase:"Phase",itemcat:"Item category",material:"Material",tag:"Tag"},
+ search:"Search",quality:"Quality",signed:"Signed in as",new:"New search",recent:"RECENT",saved:"SAVED SEARCHES",cloud:"allow cloud helper (masked question only)",ph:"Ask in your own words, English or Finnish",
+ scope:(n,c)=>`You can search ${n} documents.<br>Clearance: ${c}.`,docs:"rows",shown:"first 200 shown",here:"answered on this server",viacloud:"cloud helper used",csv:"Export CSV",save:"Save search",savedok:"Saved",
+ fbq:"Was this what you meant?",yes:"Yes",no:"No, something is off",thanks:"Thank you. This is logged for the administrator.",note:"What was wrong? (optional)",send:"Send",how:"How this was answered",
+ vals:"Values recognised in the question",sql:"Query that produced the result",alt:"The other attempt",added:"Columns in italics were added from the document register.",
+ doc:"DOCUMENT",customer:"Customer",project:"Project",owner:"Owner",phase:"Phase",version:"Latest version",approved:"approved",sec:"Security class",created:"Created",match:"Where the text matched",open:"Open document",opennote:"No document system is connected to this prototype, so this copies the document number.",copied:"Document number copied",
+ st:{confident:"Checked twice, both agree",empty:"Nothing found, checked twice",check:"Please check: the two attempts disagreed",single:"Not double-checked",unchecked:"Not double-checked (server busy)",cannot:"This cannot be answered from the database",refused:"Refused: this service only reads",error:"Could not answer"},
+ flag:"Please check: a value from the question was not used",steps:["Recognising names and codes","Writing the query","Checking with a second attempt"],
+ up:"Local model, running on this server",down:"Local model is not running",q_sub:"Last 7 days, for administrators",q_intro:"Every question is logged on this server with its label and the user's feedback. Read the misses here, then fix the column notes and the value index.",
+ t_n:"questions asked",t_good:"checked twice, both agree",t_flag:"flagged \"please check\"",t_down:"marked \"something is off\"",t_med:"median answer time",review:"Questions to review",server:"This server",exportlog:"Export the question log",
+ why:{down:"User: something is off",check:"Attempts disagreed",error:"Could not answer",cannot:"Not in the database",refused:"Change request refused",unchecked:"Not double-checked"},none:"Nothing to review.",moddown:"The local model is not running on this server. Ask the administrator to start it.",tryagain:"Something went wrong while answering. Please try again or rephrase the question.",
+ s_model:"Model",s_card:"Graphics card",s_now:"In progress now",s_cloud:"Cloud helper",s_db:"Database access",s_dbv:"Read-only, as the asking user",off:"Off. Nothing leaves this server.",on:"Available. Sends a masked question only.",qs:"question(s)",when:"When",by:"Asked by",ques:"Question",reason:"Why it is here"},
+fi:{filt:"Suodata näitä rivejä",allv:"kaikki",fof:(a,b)=>`${a} / ${b} riviä`,busy:n=>n==1?"1 muu kysymys on käsittelyssä juuri nyt.":`${n} muuta kysymystä on käsittelyssä juuri nyt.`,long:"Käsittely jatkuu. Kahdesti tarkistettava kysymys voi kestää jopa 30 sekuntia, kun palvelin on kiireinen.",
+ det:"Tiedot",back:"← Takaisin listaan",mark:"Merkitse käsitellyksi",unmark:"Käsitelty. Kumoa",d_who:"Kysyjä",d_when:"Aika",d_label:"Näytetty merkintä",d_time:"Vastausaika",d_rows:"Rivejä",d_fb:"Käyttäjän palaute",d_fbn:"ei palautetta",d_fby:"Kyllä, tätä tarkoitin",d_fbno:"Ei, jokin on pielessä",d_sum:"Mitä palvelu kertoi hakeneensa",d_steps:"Vaiheet",d_near:"Tarjotut lähimmät arvot",rerun:"Kysy uudelleen",d_old:"Tämä kysymys kirjattiin ennen tietosivun lisäämistä, joten vain lopullinen kysely on tallessa.",openn:n=>`${n} avoinna`,
+ li_h:"Kirjaudu sisään",li_p:"Valitse käyttäjä. Hakutulokset riippuvat käyttöoikeuksistasi.",li_note:"Prototyyppi: salasanaa ei ole. Oikeassa asennuksessa käytetään dokumenttijärjestelmän omaa kirjautumista.",signout:"Vaihda käyttäjää",li_can:n=>`voi lukea ${n} dokumenttia`,clr:"Turvaluokka",
+ ex_h:"Kokeile jotakin näistä tai kysy omin sanoin",ex:[["Laskenta",["how many drawings do we have in dwg format","which customers have more than 5 projects"]],["Tiedostojen sisältö",["contracts that mention penalty for delay"]],["Tuoterakenne ja toimitukset",["where is N-018180 used","what was delivered to Tornio Metalli Oyj on paper"]],["Käyttöoikeudet",["How many documents with the security class Secret or Top secret can I see?"]],["Suomeksi",["Mitkä asiakkaat ovat Kemissä?"]]],
+ near_a:"Ei tarkkaa osumaa haulle",near_b:"Lähimmät tietokannassa:",emptytip:"Mitään ei löytynyt. Tarkista nimien kirjoitusasu ja vuosi. Näet vain dokumentit, joihin sinulla on lukuoikeus.",preview:"Dokumentin alku",copy:"Kopioi vastaus",copied2:"Kopioitu",
+ kind:{customer:"Asiakas",city:"Kaupunki",country:"Maa",industry:"Toimiala",plant:"Laitos",person:"Henkilö",department:"Osasto",doctype:"Dokumenttityyppi",discipline:"Suunnitteluala",phase:"Vaihe",itemcat:"Nimikeryhmä",material:"Materiaali",tag:"Tunniste"},
+ search:"Hae",quality:"Laatu",signed:"Kirjautunut",new:"Uusi haku",recent:"VIIMEISIMMÄT",saved:"TALLENNETUT HAUT",cloud:"salli pilviapuri (vain peitetty kysymys)",ph:"Kysy omin sanoin, suomeksi tai englanniksi",
+ scope:(n,c)=>`Voit hakea ${n} dokumentista.<br>Turvaluokka: ${c}.`,docs:"riviä",shown:"näytetään 200 ensimmäistä",here:"vastattu tällä palvelimella",viacloud:"pilviapuria käytetty",csv:"Vie CSV",save:"Tallenna haku",savedok:"Tallennettu",
+ fbq:"Oliko tämä mitä tarkoitit?",yes:"Kyllä",no:"Ei, jokin on pielessä",thanks:"Kiitos. Tämä kirjataan ylläpitäjälle.",note:"Mikä oli pielessä? (valinnainen)",send:"Lähetä",how:"Miten tähän vastattiin",
+ vals:"Kysymyksestä tunnistetut arvot",sql:"Tuloksen tuottanut kysely",alt:"Toinen yritys",added:"Kursivoidut sarakkeet lisättiin dokumenttirekisteristä.",
+ doc:"DOKUMENTTI",customer:"Asiakas",project:"Projekti",owner:"Omistaja",phase:"Vaihe",version:"Uusin versio",approved:"hyväksytty",sec:"Turvaluokka",created:"Luotu",match:"Tekstin osuma",open:"Avaa dokumentti",opennote:"Tähän prototyyppiin ei ole liitetty dokumenttijärjestelmää, joten tämä kopioi dokumenttinumeron.",copied:"Dokumenttinumero kopioitu",
+ st:{confident:"Tarkistettu kahdesti, tulokset samat",empty:"Ei tuloksia, tarkistettu kahdesti",check:"Tarkista: kaksi yritystä antoi eri tuloksen",single:"Ei tarkistettu kahdesti",unchecked:"Ei tarkistettu kahdesti (palvelin kiireinen)",cannot:"Tähän ei voi vastata tietokannasta",refused:"Hylätty: palvelu vain lukee tietoja",error:"Vastaaminen ei onnistunut"},
+ flag:"Tarkista: kysymyksen arvoa ei käytetty haussa",steps:["Tunnistetaan nimet ja koodit","Kirjoitetaan kysely","Tarkistetaan toisella yrityksellä"],
+ up:"Paikallinen malli, käynnissä tällä palvelimella",down:"Paikallinen malli ei ole käynnissä",q_sub:"Viimeiset 7 päivää, ylläpitäjille",q_intro:"Jokainen kysymys kirjataan tälle palvelimelle merkintöineen ja palautteineen. Lue virheet täältä ja korjaa sitten sarakeohjeet ja arvohakemisto.",
+ t_n:"kysymystä",t_good:"tarkistettu kahdesti, samat tulokset",t_flag:"merkitty tarkistettavaksi",t_down:"merkitty virheelliseksi",t_med:"vastausajan mediaani",review:"Tarkistettavat kysymykset",server:"Tämä palvelin",exportlog:"Vie kysymysloki",
+ why:{down:"Käyttäjä: jokin pielessä",check:"Yritykset erosivat",error:"Ei vastausta",cannot:"Ei tietokannassa",refused:"Muutospyyntö hylätty",unchecked:"Ei tarkistettu kahdesti"},none:"Ei tarkistettavaa.",moddown:"Paikallinen malli ei ole käynnissä tällä palvelimella. Pyydä ylläpitäjää käynnistämään se.",tryagain:"Vastaamisessa tapahtui virhe. Yritä uudelleen tai muotoile kysymys toisin.",
+ s_model:"Malli",s_card:"Näytönohjain",s_now:"Käsittelyssä nyt",s_cloud:"Pilviapuri",s_db:"Tietokantayhteys",s_dbv:"Vain luku, kysyjän oikeuksin",off:"Pois. Mitään ei lähde tältä palvelimelta.",on:"Käytettävissä. Lähettää vain peitetyn kysymyksen.",qs:"kysymys(tä)",when:"Aika",by:"Kysyjä",ques:"Kysymys",reason:"Syy"}};
+const CLS={confident:"b-ok",empty:"b-mut",check:"b-warn",single:"b-mut",unchecked:"b-mut",cannot:"b-mut",refused:"b-bad",error:"b-bad"};
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang="en",users=[],last=null,lastQ="",sortCol=-1,sortDir=1,timer=null,authed=false,sgT=null,sgI=-1,sgL=[],fText="",fSel={},fFocus=false;
+try{lang=localStorage.getItem("lang")||"en"}catch(e){}
+const t=k=>T[lang][k],api=(p,b)=>fetch(p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:undefined).then(r=>r.json());
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("q").placeholder=t("ph");$("l-en").className=lang=="en"?"on":"";$("l-fi").className=lang=="fi"?"on":"";scope();login();if(last)render(last);else home();status();if(!$("v-quality").classList.contains("hide"))quality()}
+function scope(){const u=users.find(x=>x.id==$("u").value);if(u)$("scope").innerHTML=t("scope")(Number(u.visible).toLocaleString("en"),esc(u.clearance))}
+function side(){api("/api/history?uid="+$("u").value).then(d=>{const mk=(a,del)=>a.map(q=>`<a class="q" data-q="${esc(q)}"><span>${esc(q)}</span>${del?'<b data-del="1" title="remove">×</b>':""}</a>`).join("")||'<div class="meta" style="padding:4px 10px">–</div>';$("recent").innerHTML=mk(d.recent||[]);$("saved").innerHTML=mk(d.saved||[],1)})}
+document.addEventListener("click",e=>{const a=e.target.closest("a.q");if(!a)return;if(e.target.dataset.del){api("/api/saved/delete",{uid:+$("u").value,question:a.dataset.q}).then(side);return}$("q").value=a.dataset.q;ask()});
+function status(){api("/api/status").then(s=>{$("dot").className="dot "+(s.model_up?"up":"down");$("stat").textContent=s.model_up?t("up"):t("down");$("cloud").disabled=!s.cloud;window._st=s}).catch(()=>{})}
+async function ask(){const q=$("q").value.trim();if(!q)return;sgHide();lastQ=q;$("go").disabled=true;$("doc").classList.add("hide");$("out").innerHTML="";let i=0;const P=$("prog");P.classList.remove("hide");const draw=()=>P.innerHTML=t("steps").map((s,k)=>`<span class="${k==i?"now":""}">${esc(s)}</span>`).join("");draw();const t0=Date.now(),W=$("wait");W.textContent="";W.classList.remove("hide");timer=setInterval(()=>{i=Math.min(i+1,2);draw();api("/api/busy").then(s=>{const o=(s.inflight||0)-1,el=(Date.now()-t0)/1000;W.textContent=(o>0?t("busy")(o)+" ":"")+(el>8?t("long"):"")}).catch(()=>{})},900);
+ try{const d=await api("/api/ask",{question:q,uid:+$("u").value,cloud:$("cloud").checked});last=d;sortCol=-1;fText="";fSel={};render(d)}catch(e){$("out").innerHTML='<div class="card">'+esc(e)+"</div>"}clearInterval(timer);P.classList.add("hide");$("wait").classList.add("hide");$("go").disabled=false;side()}
+function render(d){if(d.error&&!d.state){$("out").innerHTML='<div class="card">'+esc(d.error)+"</div>";return}
+ if(d.state=="error"){api("/api/status").then(s=>{window._st=s;$("out").innerHTML=`<div class="card"><span class="badge b-bad">${esc(t("st").error)}</span><p style="font-size:18px;line-height:1.35;margin:10px 0 0;max-width:760px">${esc(s.model_up?t("tryagain"):t("moddown"))}</p></div>`;$("dot").className="dot "+(s.model_up?"up":"down");$("stat").textContent=s.model_up?t("up"):t("down")});return}
+ const flagged=(d.steps||[]).find(s=>String(s.what).startsWith("flagged"));const label=flagged?t("flag"):(t("st")[d.state]||d.state);
+ const all=d.rows||[],colsF=d.columns||[];const facets=all.length>=8?colsF.map((c,i)=>{const s=[...new Set(all.map(r=>r[i]))];return s.length>=2&&s.length<=12&&s.every(v=>v!=null&&String(v).length<=40)?{i,vals:s.sort()}:null}).filter(Boolean).slice(0,4):[];
+ let rows=all;if(fText){const f=fText.toLowerCase();rows=rows.filter(r=>r.some(v=>String(v??"").toLowerCase().includes(f)))}Object.entries(fSel).forEach(([i,v])=>{if(v!=="")rows=rows.filter(r=>String(r[i])===v)});if(sortCol>=0)rows=[...rows].sort((a,b)=>(a[sortCol]>b[sortCol]?1:a[sortCol]<b[sortCol]?-1:0)*sortDir);
+ const cols=d.columns||[],nAdd=d.added_columns||0,dn=cols.findIndex(c=>String(c).toLowerCase()=="documentnumber");
+ let h=`<div class="card"><div class="row"><span class="badge ${CLS[d.state]||"b-mut"}">${esc(label)}</span><span class="meta num">${d.total_rows!=null?d.total_rows.toLocaleString("en")+" "+t("docs")+(d.total_rows>200?" ("+t("shown")+")":"")+" · ":""}${(d.ms/1000).toFixed(1)} s · ${d.cloud_used?t("viacloud"):t("here")}</span></div>`;
+ if(d.summary)h+=`<p style="font-size:18px;line-height:1.35;margin:10px 0 4px;max-width:760px">${esc(d.summary)}</p>`;if(flagged)h+=`<div class="meta">${esc(flagged.what)}</div>`;
+ h+=`<div class="row acts">${all.length?`<button class="lk" id="copy">${t("copy")}</button><button class="lk" id="csv">${t("csv")}</button>`:""}<button class="lk" id="save">${t("save")}</button></div>`;
+ const nr=d.near||[];if(nr.length){const ty=[...new Set(nr.map(x=>x.typed))];h+=ty.map(w=>`<div class="near"><span>${t("near_a")} “${esc(w)}”. ${t("near_b")}</span>`+nr.filter(x=>x.typed==w).map(x=>`<button class="chip" data-near="${nr.indexOf(x)}">${esc(x.value)} <span class="meta">${esc(t("kind")[x.kind]||x.kind)}</span></button>`).join("")+"</div>").join("")}
+ if(d.state=="empty"||d.total_rows===0)h+=`<p class="meta" style="margin:12px 0 0;font-size:14px">${t("emptytip")}</p>`;
+ if(all.length>=8){h+=`<div class="fbar"><input id="ft" type="text" placeholder="${esc(t("filt"))}" value="${esc(fText)}">`+facets.map(f=>`<select data-f="${f.i}"><option value="">${esc(colsF[f.i])}: ${t("allv")}</option>`+f.vals.map(v=>`<option value="${esc(v)}"${fSel[f.i]===String(v)?" selected":""}>${esc(v)}</option>`).join("")+"</select>").join("")+(rows.length!=all.length?`<span class="meta">${t("fof")(rows.length,all.length)}</span>`:"")+"</div>"}
+ if(rows.length){h+='<div class="tw"><table><tr>'+cols.map((c,i)=>`<th data-i="${i}" class="${i>=cols.length-nAdd?"add":""}">${esc(c||"value "+(i+1))}${sortCol==i?(sortDir>0?" ▲":" ▼"):""}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+r.map((v,i)=>`<td>${i==dn?`<a href="#search" data-doc="${esc(v)}">${esc(v)}</a>`:esc(typeof v=="number"?v.toLocaleString("en"):v)}</td>`).join("")+"</tr>").join("")+"</table></div>";if(nAdd)h+=`<div class="meta" style="margin-top:8px">${t("added")}</div>`}
+ h+=`<div class="row" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)" id="fb"><span>${t("fbq")}</span><button class="ghost" id="fy">${t("yes")}</button><button class="ghost" id="fn">${t("no")}</button></div>`;
+ h+=`<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--teal)">${t("how")}</summary><ol>`+(d.steps||[]).map(s=>`<li>${esc(s.what)}${s.n!=null?": "+s.n:""}</li>`).join("")+"</ol>";
+ if(d.hints&&d.hints.length)h+=`<div class="meta">${t("vals")}</div><pre>${esc(d.hints.join("\n"))}</pre>`;if(d.sql)h+=`<div class="meta">${t("sql")}</div><pre>${esc(d.sql)}</pre>`;if(d.alt_sql)h+=`<div class="meta">${t("alt")}</div><pre>${esc(d.alt_sql)}</pre>`;
+ if(d.cloud_sent)h+=`<div class="meta">Sent to the cloud helper</div><pre>${esc(d.cloud_sent.question)}</pre>`;h+="</details></div>";$("out").innerHTML=h;
+ if($("ft")){$("ft").oninput=()=>{fText=$("ft").value;fFocus=true;render(d)};if(fFocus){const e=$("ft");e.focus();e.setSelectionRange(e.value.length,e.value.length);fFocus=false}}
+ document.querySelectorAll("select[data-f]").forEach(s=>s.onchange=()=>{fSel[s.dataset.f]=s.value;render(d)});
+ document.querySelectorAll("[data-near]").forEach(b=>b.onclick=()=>{const x=nr[+b.dataset.near];$("q").value=lastQ.slice(0,x.start)+x.value+lastQ.slice(x.end);ask()});
+ if($("copy"))$("copy").onclick=()=>{const txt=label+"\n"+(d.summary||"")+"\n\n"+[cols,...rows].map(r=>r.map(v=>v??"").join("\t")).join("\n");try{navigator.clipboard.writeText(txt).then(()=>{$("copy").textContent=t("copied2");$("copy").classList.add("on")})}catch(e){}};
+ $("save").onclick=()=>api("/api/saved",{uid:+$("u").value,question:lastQ}).then(()=>{$("save").textContent=t("savedok");$("save").classList.add("on");side()});
+ if($("csv"))$("csv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const b=new Blob(["\ufeff"+[cols,...rows].map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="search-result.csv";a.click()};
+ $("fy").onclick=()=>fb(true);$("fn").onclick=()=>{$("fb").innerHTML=`<input id="note" type="text" placeholder="${esc(t("note"))}" style="flex:1 1 260px;min-height:40px;padding:0 12px;border:1px solid #b9b9b3;border-radius:2px"><button class="ghost" id="fs">${t("send")}</button>`;$("fs").onclick=()=>fb(false,$("note").value);$("note").focus()};
+ document.querySelectorAll("th[data-i]").forEach(th=>th.onclick=()=>{const i=+th.dataset.i;sortDir=sortCol==i?-sortDir:1;sortCol=i;render(d)});
+ document.querySelectorAll("a[data-doc]").forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll("tr.sel").forEach(x=>x.classList.remove("sel"));a.closest("tr").classList.add("sel");doc(a.dataset.doc)})}
+function fb(ok,note){api("/api/feedback",{aid:last.id,ok,note}).then(()=>$("fb").innerHTML=`<span class="meta">${t("thanks")}</span>`)}
+function doc(n){api(`/api/doc?uid=${$("u").value}&number=${encodeURIComponent(n)}&aid=${last?last.id:""}`).then(d=>{if(d.error){$("doc").classList.add("hide");return}let sn="";if(d.snippet){let s=esc(d.snippet);(d.terms||[]).forEach(w=>{s=s.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>")});sn=`<div class="snip"><b>${t("match")}</b><br>${s}</div>`}
+ const row=(k,v)=>v?`<dt>${t(k)}</dt><dd>${esc(v)}</dd>`:"";$("doc").innerHTML=`<div class="meta num">${esc(d.number)} · ${esc(d.type)}${d.format?" · "+esc(d.format):""}</div><div style="font-size:17px;font-weight:600;line-height:1.3;margin:4px 0 0">${esc(d.title)}</div><dl>${row("customer",d.customer)}${row("project",d.project?d.project+(d.project_name?", "+d.project_name:""):"")}${row("owner",d.owner)}${row("phase",d.phase)}${row("version",d.version?d.version+(d.approved?", "+t("approved")+" "+d.approved:""):"")}${row("sec",d.security)}${row("created",d.created)}</dl>${sn}${d.text?`<details class="snip"><summary style="cursor:pointer;font-weight:600">${t("preview")}</summary><div class="doctext">${esc(d.text)}</div></details>`:""}<button class="ghost strong" style="width:100%;margin-top:16px" id="open">${t("open")}</button><div class="meta" style="font-size:11px;margin-top:6px" id="on">${t("opennote")}</div>`;$("doc").classList.remove("hide");
+ $("open").onclick=()=>{try{navigator.clipboard.writeText(d.number).then(()=>$("on").textContent=t("copied"))}catch(e){}}})}
+function quality(){api("/api/quality").then(d=>{const tile=(b,s,c)=>`<div class="tile"><b style="color:${c||"var(--ink)"}">${b}</b><span class="meta">${s}</span></div>`;
+ $("tiles").innerHTML=tile(d.n,t("t_n"))+tile(d.n?Math.round(100*d.good/d.n)+"%":"–",t("t_good"),"var(--ok)")+tile(d.flagged,t("t_flag"),"var(--warn)")+tile(d.down,t("t_down"),"var(--bad)")+tile(d.median_ms!=null?(d.median_ms/1000).toFixed(1)+" s":"–",t("t_med"));
+ const C={down:"b-bad",check:"b-warn",error:"b-bad"};$("review").innerHTML=d.review.length?`<div style="overflow:auto;max-height:520px"><table><tr><th>${t("when")}</th><th>${t("ques")}</th><th>${t("by")}</th><th>${t("reason")}</th><th></th></tr>`+d.review.map(r=>`<tr class="${r.handled?"done":""}"><td class="meta" style="white-space:nowrap">${esc(r.t.slice(5,16))}</td><td><a class="q" data-q="${esc(r.q)}" href="#search" style="cursor:pointer">${esc(r.q)}</a>${r.note?`<div class="meta">${esc(r.note)}</div>`:""}</td><td>${esc(r.user)}</td><td><span class="badge ${C[r.why]||"b-mut"}" style="font-size:12px;white-space:nowrap">${esc(t("why")[r.why]||r.why)}</span></td><td>${r.id?`<button class="ghost" data-rev="${esc(r.id)}" style="min-height:32px">${t("det")}</button>`:""}</td></tr>`).join("")+"</table></div>":`<div class="meta">${t("none")}</div>`;document.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>review(b.dataset.rev))});
+ api("/api/status").then(s=>{const r=(k,v)=>`<dt style="color:var(--mut)">${t(k)}</dt><dd style="margin:0">${v}</dd>`;$("srv").innerHTML=`<dl style="margin:0;display:grid;grid-template-columns:130px 1fr;row-gap:10px;font-size:13px">${r("s_model",esc(s.model)+(s.model_up?"":" ("+t("down")+")"))}${r("s_card",s.vram?(s.vram[0]/1024).toFixed(1)+" / "+(s.vram[1]/1024).toFixed(0)+" GB":"–")}${r("s_now",s.inflight+" "+t("qs"))}${r("s_cloud",s.cloud?t("on"):t("off"))}${r("s_db",t("s_dbv"))}</dl>`})}
+function home(){if(last||!authed)return;$("doc").classList.add("hide");$("out").innerHTML=`<div class="card ex"><div style="font-size:16px;font-weight:600">${t("ex_h")}</div>`+t("ex").map(g=>`<h5>${esc(g[0])}</h5><div class="row">`+g[1].map(q=>`<button class="chip" data-ex="${esc(q)}">${esc(q)}</button>`).join("")+"</div>").join("")+"</div>";document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.ex;ask()})}
+function login(){$("ucards").innerHTML=users.map(u=>`<button class="ucard" data-u="${u.id}"><div class="row"><div class="av">${esc(u.name.split(" ").map(x=>x[0]).join("").slice(0,2))}</div><div><b>${esc(u.name)}</b><span class="meta">${esc(u.title)}</span></div></div><div class="meta" style="margin-top:12px">${t("clr")}: ${esc(u.clearance)} · ${t("li_can")(Number(u.visible).toLocaleString("en"))}</div></button>`).join("");document.querySelectorAll(".ucard").forEach(b=>b.onclick=()=>enter(b.dataset.u))}
+function enter(id){$("u").value=id;authed=true;try{sessionStorage.setItem("uid",id)}catch(e){}last=null;$("q").value="";scope();side();route();home();$("q").focus()}
+function sgHide(){$("sg").classList.add("hide");sgL=[];sgI=-1}
+function sgDraw(){$("sg").innerHTML=sgL.map((s,i)=>`<div data-i="${i}" class="${i==sgI?"on":""}"><span>${esc(s.value)}</span><small>${esc(t("kind")[s.kind]||s.kind)}</small></div>`).join("");$("sg").classList.toggle("hide",!sgL.length)}
+function sgPick(i){const s=sgL[i];if(!s)return;$("q").value=$("q").value.slice(0,s.start)+s.value+" ";sgHide();$("q").focus()}
+function review(id){api("/api/review?id="+encodeURIComponent(id)).then(x=>{if(x.error)return;const C={check:"b-warn",error:"b-bad",refused:"b-bad",confident:"b-ok"};const row=(k,v)=>`<dt>${t(k)}</dt><dd>${v}</dd>`;const pre=(k,v)=>v?`<div class="meta" style="margin-top:12px">${t(k)}</div><pre>${esc(v)}</pre>`:"";
+ $("review").innerHTML=`<a href="#quality" id="rback">${t("back")}</a><div style="font-size:18px;font-weight:600;margin:12px 0 2px">${esc(x.q)}</div><dl class="dl">${row("d_who",esc(x.user))}${row("d_when",esc(x.t))}${row("d_label",`<span class="badge ${C[x.state]||"b-mut"}" style="font-size:12px">${esc(x.flag?t("flag"):(t("st")[x.state]||x.state))}</span>`)}${row("d_time",((x.ms||0)/1000).toFixed(1)+" s")}${row("d_rows",x.rows==null?"–":x.rows)}${row("d_fb",x.feedback?esc(t(x.feedback=="yes"?"d_fby":"d_fbno"))+(x.note?`<div class="meta">“${esc(x.note)}”</div>`:""):t("d_fbn"))}${x.summary?row("d_sum",esc(x.summary)):""}${x.near&&x.near.length?row("d_near",esc(x.near.join(", "))):""}</dl>`+(x.flag?`<div class="near">${esc(x.flag)}</div>`:"")+(x.steps&&x.steps.length?`<div class="meta" style="margin-top:12px">${t("d_steps")}</div><ol style="margin:6px 0">`+x.steps.map(s=>`<li>${esc(s)}</li>`).join("")+"</ol>":"")+pre("vals",(x.hints||[]).join("\n"))+`<div class="wrap" style="gap:16px"><div style="flex:1 1 320px;min-width:0">${pre("sql",x.sql)}</div>${x.alt_sql?`<div style="flex:1 1 320px;min-width:0">${pre("alt",x.alt_sql)}</div>`:""}</div>`+(x.steps?"":`<p class="meta">${t("d_old")}</p>`)+`<div class="row" style="margin-top:16px"><button class="primary" id="rmark">${t(x.handled?"unmark":"mark")}</button><a class="ghost q" style="text-decoration:none;display:inline-flex;align-items:center" data-q="${esc(x.q)}" href="#search">${t("rerun")}</a></div>`;
+ $("rback").onclick=e=>{e.preventDefault();quality()};$("rmark").onclick=()=>api("/api/handled",{id:x.id,handled:!x.handled}).then(()=>quality())})}
+function route(){const q=location.hash=="#quality";$("v-login").classList.toggle("hide",authed);document.querySelectorAll(".auth").forEach(e=>e.classList.toggle("hide",!authed));$("v-quality").classList.toggle("hide",!authed||!q);$("v-search").classList.toggle("hide",!authed||q);if(!authed)return;$("n-quality").className=q?"on":"";$("n-search").className=q?"":"on";if(q)quality()}
+$("l-en").onclick=()=>{lang="en";try{localStorage.setItem("lang","en")}catch(e){}applyLang()};$("l-fi").onclick=()=>{lang="fi";try{localStorage.setItem("lang","fi")}catch(e){}applyLang()};
+$("new").onclick=()=>{$("q").value="";$("out").innerHTML="";$("doc").classList.add("hide");last=null;home();$("q").focus()};$("u").onchange=()=>{scope();side();$("out").innerHTML="";$("doc").classList.add("hide");last=null;try{sessionStorage.setItem("uid",$("u").value)}catch(e){}home()};
+$("signout").onclick=e=>{e.preventDefault();authed=false;last=null;try{sessionStorage.removeItem("uid")}catch(e){}$("out").innerHTML="";location.hash="#search";route()};
+$("q").addEventListener("input",()=>{clearTimeout(sgT);const v=$("q").value;if(v.trim().length<3){sgHide();return}sgT=setTimeout(()=>api("/api/suggest?uid="+$("u").value+"&q="+encodeURIComponent(v)).then(d=>{if($("q").value!==v)return;sgL=d.items||[];sgI=-1;sgDraw()}).catch(()=>{}),140)});
+$("q").addEventListener("keydown",e=>{if(!sgL.length)return;if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();sgI=(sgI+(e.key=="ArrowDown"?1:-1)+sgL.length)%sgL.length;sgDraw()}else if((e.key=="Enter"||e.key=="Tab")&&sgI>=0){e.preventDefault();sgPick(sgI)}else if(e.key=="Escape")sgHide()});
+$("sg").addEventListener("mousedown",e=>{const d=e.target.closest("div[data-i]");if(d){e.preventDefault();sgPick(+d.dataset.i)}});$("q").addEventListener("blur",()=>setTimeout(sgHide,150));
+window.addEventListener("hashchange",route);
+api("/api/users").then(d=>{users=d.users;$("u").innerHTML=users.map(u=>`<option value="${u.id}">${esc(u.name)}, ${esc(u.title)}</option>`).join("");const P=new URLSearchParams(location.search);let id=P.get("u");if(!id){try{id=sessionStorage.getItem("uid")}catch(e){}}if(id&&users.some(u=>u.id==id)){$("u").value=id;authed=true}applyLang();if(authed)side();route();home();setInterval(status,15000);if(authed&&P.get("q")){$("q").value=P.get("q");ask()}});
+</script></body></html>
