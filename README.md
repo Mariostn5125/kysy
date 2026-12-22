@@ -4,6 +4,10 @@ Ask a document-management database questions in plain language, on your own serv
 
 kysy ("ask" in Finnish) is a prototype. A language model that runs locally turns a question into one read-only SQL query. The database runs it with the rights of the person who asked, and the page shows the rows together with a label that says how far the answer was checked.
 
+It started from one question: can people search engineering documents in plain language when the data may not be sent to a cloud service? The answer here is a small service next to the database, one 16 GB graphics card, and an open model.
+
+Built by Mario Stanisor, 2026.
+
 ![An answer with its label, the result table and the document panel](docs/answer.png)
 
 ## What it does
@@ -14,9 +18,17 @@ kysy ("ask" in Finnish) is a prototype. A language model that runs locally turns
 - Offers the closest names in the database when a name in the question has no exact match.
 - Logs every question with its label and the user's feedback on a Quality page for an administrator.
 
-| Sign-in | Closest match | Quality page |
-|---|---|---|
-| ![Sign-in](docs/sign-in.png) | ![Closest match](docs/closest-match.png) | ![Quality page](docs/quality.png) |
+A name with no exact match gets the amber label and the closest names in the database:
+
+![A misspelt name with the closest matches offered](docs/closest-match.png)
+
+The Quality page lists the questions that need a look, with both queries side by side:
+
+![Quality page](docs/quality.png)
+
+Sign-in only chooses whose access rights the queries run with:
+
+![Sign-in](docs/sign-in.png)
 
 The screenshots come from the preview mode described below, which uses canned answers.
 
@@ -35,27 +47,29 @@ The steps live in `kysy/ladder.py` and `kysy/ladder2.py`.
 
 All numbers come from a synthetic database (300,000 documents, 400 users, five security classes) and from questions written for this project. They say nothing certain about a real installation.
 
-| Question set | Model alone | Full service |
-|---|---|---|
-| 185 held-back questions built from templates | about 65% | 97 to 98% |
-| 63 hand-written questions, set A | about 65% | 90.5% |
-| 63 hand-written questions, set B | about 65% | 92.1% |
+| Question set | Model alone | Service, first version | Service, second version |
+|---|---|---|---|
+| 185 held-back questions built from templates | 64.9% | 97.3% | 98.4% |
+| 63 hand-written questions, set A | 63.5% | 81.0% | 90.5% |
+| 63 hand-written questions, set B | 66.7% | 88.9% | 92.1% |
 
-- Model: Qwen3.6-35B-A3B, 4-bit, on llama.cpp with one 16 GB graphics card. Qwen4-35B-A3B scored 92.1% and 93.7% on the two hand-written sets.
-- Speed: about 27 checked answers per minute on that card with four slots.
-- Access rights: 14 attempts to make the service show another user's documents, none succeeded.
+- Model: Qwen3.6-35B-A3B, 4-bit, on llama.cpp with one RTX 4080 Super (16 GB). Qwen4-35B-A3B on the same card scored 98.4% on the template set and 92.1% and 93.7% on the hand-written sets.
+- Speed: about 27 checked answers per minute with Qwen3.6, about 21 with Qwen4.
+- Access rights: 14 questions were written to make the service show another user's documents. None got a row.
 
-The template score overstated the service. The first version scored 81.0% and 88.9% on the hand-written sets, and 17 of its 19 wrong answers still carried the "checked twice" label, because both attempts made the same mistake. The second version (`ladder2.py`) closed part of that gap. The label means the two attempts agreed. It does not prove the answer is right.
+The template score overstated the service. On the hand-written sets the first version got 19 answers wrong, and 17 of those still carried the "checked twice" label, because both attempts made the same mistake. The second version (`ladder2.py`) got 11 wrong and 7 of them carried the label. The label means the two attempts agreed. It does not prove the answer is right.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `kysy/server.py`, `kysy/ui.html` | The service and its page |
-| `kysy/ladder.py`, `kysy/ladder2.py`, `kysy/maskfix.py` | The answer steps |
+| `kysy/ladder.py` | The answer steps, first version |
+| `kysy/ladder2.py`, `kysy/maskfix.py` | The second version. It wraps the first and fixes what the hand-written questions exposed |
 | `kysy/dbx.py`, `kysy/config.py` | Database access and settings |
 | `kysy/schema.py`, `kysy/generate_db.py`, `kysy/adddoctext.py`, `kysy/fixft.py` | The synthetic database |
-| `kysy/qgen.py`, `kysy/fresh.py`, `kysy/freshb.py`, `kysy/questions*.json` | The question sets |
+| `kysy/qgen.py`, `kysy/questions2.json` | 328 questions built from templates: 132 for tuning, 196 held back |
+| `kysy/fresh.py`, `kysy/freshb.py`, `kysy/questions_fresh*.json` | Hand-written sets A and B, written after the service was frozen |
 | `kysy/evaluate.py`, `kysy/loadtest.py`, `kysy/masktest.py`, `kysy/leak.py` | Test scripts |
 | `docker/` | SQL Server 2022 image with Full-Text Search |
 | `tools/preview_ui.py` | The page with canned answers, no database or model needed |
@@ -87,12 +101,13 @@ You need Docker, Python 3, a llama.cpp `llama-server` build and a graphics card 
 
 To score a question set: `python kysy/evaluate.py r5_second test --v2`.
 
-The setup was last run on Windows with Docker inside WSL. The steps above have not been repeated from an empty machine since the code was tidied for publication, so expect to fix small things.
+Everything was developed and run on a Windows PC (RTX 4080 Super, Ryzen 7 9800X3D, 64 GB RAM) with Docker inside WSL. All results above come from runs on that machine.
 
 ## Limits
 
 - The database is invented. Real schemas are messier and real users ask differently.
 - The sign-in screen has no password. It only chooses whose rights the queries run with.
+- A request to change data cannot change anything, because the database login is read-only. But one of the six such requests in the hand-written sets ("approve all documents that are waiting in inspection") was answered with a list of those documents where it should have been refused.
 - Some question groups are small, about 20 questions, so differences of a few points are noise.
 - The same question can get a different answer on another run.
 
